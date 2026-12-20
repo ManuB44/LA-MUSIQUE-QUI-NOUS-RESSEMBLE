@@ -10,3 +10,32 @@
 @media(max-width:850px){.header-inner{flex-wrap:wrap;gap:10px;padding:12px 0}.header-inner nav{display:flex;order:3;flex:1 0 100%;justify-content:center;flex-wrap:wrap;gap:8px 18px;font-size:13px}.hero-grid{gap:15px}.filters{grid-template-columns:1fr 1fr}.universe-grid{gap:28px}html{scroll-padding-top:142px}}
 @media(max-width:600px){.hero-grid{min-height:0;gap:20px}.hero h1{font-size:clamp(36px,10vw,48px)}.hero-art{min-height:220px}.hero-actions{gap:14px}.universe-grid,.song-layout,.filters{grid-template-columns:1fr}.universe,.faq{padding:45px 0}.steps{gap:12px}.catalog{padding:40px 0}.header-inner nav{justify-content:flex-start}.header-inner .button{padding:9px 12px}.cover{aspect-ratio:1}.status-strip{font-size:12px}.track-body{padding:16px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* Écoute continue : mêmes couleurs que le site, pochettes au premier plan. */
+.music-player{background:#29212a;border-radius:20px;padding:26px;margin:0 0 34px;color:#fff7ef;box-shadow:0 8px 26px #29212a20}
+.music-player[hidden],.music-player [hidden]{display:none!important}
+.player-head{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:20px}
+.player-head h3{font-size:clamp(23px,3vw,32px);line-height:1.15;margin:0 0 6px;color:#fff7ef}
+.player-head p{font-size:14px;color:#dfcfd0;margin:0}
+.player-toggle,.player-arrow{font:600 13px/1.2 system-ui;background:#ffffff12;color:#fff7ef;border:1px solid #ffffff3b;border-radius:9px;cursor:pointer;padding:11px 13px}
+.player-toggle:hover,.player-arrow:hover{background:#ffffff28}
+.player-carousel{display:grid;grid-template-columns:42px minmax(0,1fr) 42px;gap:12px;align-items:center}
+.player-arrow{width:42px;height:52px;font:32px/1 system-ui;padding:0}
+.player-slides{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));align-items:center;gap:13px;overflow:hidden;padding:7px 3px 4px}
+.player-slide{min-width:0;display:grid;gap:8px;align-content:start;background:transparent;color:#fff7ef;border:0;border-radius:10px;padding:3px;text-align:left;cursor:pointer;font:600 12px/1.35 system-ui}
+.player-slide img,.player-placeholder{width:100%;height:auto;aspect-ratio:1;object-fit:cover;border-radius:9px;display:block;box-shadow:0 4px 14px #0005}
+.player-placeholder{display:grid;place-items:center;background:#74545c;font-size:42px}
+.player-slide:not(.current){opacity:.62;transform:scale(.91)}
+.player-slide:hover{opacity:1}
+.player-slide.current img,.player-slide.current .player-placeholder{outline:2px solid #e8ba9d;outline-offset:3px}
+.player-slide-title{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:2.7em}
+.player-slide.current .player-slide-title{color:#ffd4b8;font-weight:750}
+.player-bottom{display:grid;grid-template-columns:1fr minmax(220px,1fr);align-items:center;gap:24px;padding-top:20px;margin-top:8px;border-top:1px solid #ffffff30}
+.player-counter{font:600 11px/1.4 system-ui;letter-spacing:.08em;text-transform:uppercase;color:#e8ba9d;margin:0 0 5px}
+.player-info h4{font-size:23px;margin:0 0 7px;line-height:1.25;color:#fff7ef;overflow-wrap:anywhere}
+.player-info a{color:#f4c8ad;font-size:13px;text-decoration:underline;text-underline-offset:3px}
+.player-audio audio{width:100%;display:block}
+.player-audio p{font-size:12px;color:#dfcfd0;margin:8px 0 0;min-height:1.4em}
+.music-player button:focus-visible,.music-player a:focus-visible{outline:3px solid #f4c8ad;outline-offset:3px}
+@media(max-width:750px){.music-player{padding:18px}.player-slides{grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}.player-slide[data-offset="-2"],.player-slide[data-offset="2"]{display:none}.player-carousel{grid-template-columns:32px minmax(0,1fr) 32px;gap:6px}.player-arrow{width:32px;height:44px}.player-bottom{grid-template-columns:1fr;gap:14px}}
+@media(max-width:420px){.music-player{padding:14px}.player-head{align-items:flex-start;flex-direction:column;gap:10px}.player-slide-title{font-size:10px}.player-info h4{font-size:20px}}

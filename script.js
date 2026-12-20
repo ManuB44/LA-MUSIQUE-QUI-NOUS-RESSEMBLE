@@ -3,6 +3,8 @@
   const core=window.MusicShop, cfg=window.SITE_CONFIG, $=id=>document.getElementById(id);
   const storageKey="lmqnr-cart-v1";
   let songs=[], cart=[], activeAudio=null;
+  const continuousAudio=$("continuous-audio");
+  function claimAudio(audio){if(activeAudio&&activeAudio!==audio)activeAudio.pause();activeAudio=audio;}
   const salesEnabled=cfg.salesEnabled===true && !location.hostname.endsWith(".github.io");
   const el=(tag,cls,text)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(text!==undefined)n.textContent=text;return n;};
   function saved(){try{return JSON.parse(localStorage.getItem(storageKey)||"[]");}catch{return [];}}
@@ -18,7 +20,7 @@
     if(song.description)body.append(el("p","desc",song.description));
     if(song.extrait){
       const audio=el("audio");audio.controls=true;audio.preload="none";audio.src=song.extrait;audio.setAttribute("aria-label","Extrait de "+song.titre);audio.setAttribute("controlsList","nodownload");
-      audio.addEventListener("play",()=>{if(activeAudio&&activeAudio!==audio)activeAudio.pause();activeAudio=audio;});
+      audio.addEventListener("play",()=>claimAudio(audio));
       audio.addEventListener("timeupdate",()=>{if(audio.currentTime>=30){audio.pause();audio.currentTime=0;}});
       audio.addEventListener("error",()=>audio.replaceWith(el("p","preview-note","Extrait indisponible.")));
       body.append(audio,el("p","preview-note","Extrait gratuit"));
@@ -30,7 +32,7 @@
     b.onclick=()=>add(song.id);actions.append(el("strong","",core.money(core.PRICE)),b);body.append(actions);card.append(cover,body);return card;
   }
   function renderCatalog(){
-    if(activeAudio){activeAudio.pause();activeAudio=null;}
+    if(activeAudio&&activeAudio!==continuousAudio){activeAudio.pause();activeAudio=null;}
     const visible=core.filter(songs,$("search").value,$("genre").value);
     const sort=$("sort").value;if(sort!=="default")visible.sort((a,b)=>a.titre.localeCompare(b.titre,"fr")*(sort==="az"?1:-1));
     $("filters").hidden=songs.length===0;
@@ -62,5 +64,6 @@
     $("sales-status").textContent=salesEnabled?"Catalogue musical · Paiement via Payhip":songs.length?"Écoutez les extraits · Les ventes ne sont pas encore ouvertes.":"Le catalogue est en préparation · Les ventes ne sont pas encore ouvertes.";
     if(salesEnabled)$("faq-sales").textContent="Les titres disponibles peuvent être ajoutés au panier et achetés via Payhip.";for(const genre of [...new Set(songs.map(s=>s.categorie))].sort((a,b)=>a.localeCompare(b,"fr"))){const option=el("option","",genre);option.value=genre;$("genre").append(option);}
     cart=core.cleanCart(saved(),songs,salesEnabled);persist();renderCatalog();renderCart();
+    if(window.initContinuousPlayer)window.initContinuousPlayer(songs,claimAudio);
   }).catch(()=>{$("catalog-status").textContent="Le catalogue est indisponible. Merci de réessayer plus tard.";renderCart();$("search").disabled=true;$("genre").disabled=true;$("reset").disabled=true;});
 })();
