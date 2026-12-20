@@ -1,0 +1,24 @@
+# Fichiers audio privés — seuls les extraits MP3 sont autorisés par cette règle
+*.mp3
+!/extraits/*.mp3
+*.wav
+*.flac
+*.aiff
+*.aif
+*.m4a
+*.aac
+*.ogg
+*.opus
+# Dossiers privés et archives de travail
+/PROTECTION EMNAL/
+/prive/
+/private/
+/masters/
+/mp3-complets/
+*.zip
+*.odt
+.env
+.env.*
+!.env.example
+*.pem
+*.key
