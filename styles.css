@@ -39,3 +39,14 @@
 .music-player button:focus-visible,.music-player a:focus-visible{outline:3px solid #f4c8ad;outline-offset:3px}
 @media(max-width:750px){.music-player{padding:18px}.player-slides{grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}.player-slide[data-offset="-2"],.player-slide[data-offset="2"]{display:none}.player-carousel{grid-template-columns:32px minmax(0,1fr) 32px;gap:6px}.player-arrow{width:32px;height:44px}.player-bottom{grid-template-columns:1fr;gap:14px}}
 @media(max-width:420px){.music-player{padding:14px}.player-head{align-items:flex-start;flex-direction:column;gap:10px}.player-slide-title{font-size:10px}.player-info h4{font-size:20px}}
+
+/* Le lecteur devient la bannière principale, sans le visuel du disque. */
+.hero-listening{padding:36px 0 42px}
+.hero-listening-intro{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;margin-bottom:24px}
+.hero-listening-intro .eyebrow{margin-bottom:8px}
+.hero-listening-intro h1{font-size:clamp(30px,4.2vw,52px);line-height:1.12;max-width:none;margin:0}
+.hero-listening-intro .button{flex-shrink:0}
+.hero-listening .music-player{margin:0}
+.hero-listening .player-head h3{margin:0 0 6px}
+@media(max-width:850px){.hero-listening{padding:28px 0 34px}.hero-listening-intro{align-items:flex-start;flex-direction:column;gap:14px;margin-bottom:20px}}
+@media(max-width:600px){.hero-listening{padding:24px 0 28px}.hero-listening-intro h1{font-size:clamp(27px,7vw,39px)}}
