@@ -18,7 +18,7 @@
       const key=keyValid(x.payhipKey)?x.payhipKey:"";
       if(key&&keys.has(key))throw new Error("Une clé Payhip ne peut correspondre à deux chansons.");
       if(key)keys.add(key);
-      return {id:x.id,titre:x.titre.trim(),categorie:String(x.categorie||"Non classé"),description:String(x.description||""),paroles:String(x.paroles||""),pochette:asset(x.pochette,"images/pochettes",/\.(jpg|jpeg|png|webp)$/i),extrait:asset(x.extrait,"extraits",/\.(mp3|ogg|wav|m4a)$/i),payhipKey:key};
+      return {id:x.id,titre:x.titre.trim(),categorie:String(x.categorie||"Non classé"),description:String(x.description||""),paroles:String(x.paroles||""),pochette:asset(x.pochette,"images/pochettes",/\.(jpg|jpeg|png|webp)$/i),extrait:asset(x.extrait,"extraits",/\.(mp3|ogg|wav|m4a)$/i),payhipKey:key,page:typeof x.page==="string"&&x.page==="chansons/"+x.id+".html"?x.page:""};
     });
   }
   function filter(items,q,genre){

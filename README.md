@@ -73,3 +73,18 @@ GitHub conserve le code. Pour les ventes, déployer sur un hébergement compatib
 
 ## Tests
 `node tests-shop.js` vérifie la logique du prix, du catalogue, de la recherche et du lien de paiement. Les données de test restent uniquement dans ce fichier et ne sont pas dans le catalogue public.
+
+## Version 3 — publication et référencement
+
+- Le site d'accueil publié reste une vitrine sans transactions sur GitHub Pages. Le code désactive les ventes sur manub44.github.io, même si le réglage est activé. Pour ouvrir les ventes, déployer sur un hébergeur commercial autorisé et renseigner son URL HTTPS terminée par / dans config.js.
+- Après chaque ajout de chansons, ouvrir PowerShell dans le dossier du dépôt et lancer `node build-catalog.js` (Node.js installé). Ce script vérifie les chemins, crée une page HTML par titre publié dans chansons/, ajoute les liens statiques à l'accueil et régénère sitemap.xml, robots.txt et les URL canoniques.
+- Le catalogue reste vide en l'absence de fichiers originaux. Les données de test ne constituent pas des produits.
+- Dans Google Search Console, ajouter la propriété de type Préfixe d'URL correspondant exactement à l'adresse publiée, vérifier la propriété par la méthode proposée, puis soumettre sitemap.xml. Vérifier l'indexation des nouvelles fiches. Aucun référencement ni positionnement n'est garanti.
+- Ne pas soumettre les pages juridiques provisoires à l'indexation (noindex). Après leur finalisation, décider si elles doivent être indexées.
+- Pour chaque chanson : renseigner une description unique, une pochette réelle, des paroles autorisées et un extrait réellement coupé à 30 secondes maximum. Le lecteur ne protège pas un fichier intégral.
+- Le catalogue et les achats n'exigent pas de compte local. Aucun suivi publicitaire n'est ajouté.
+- Voir AUDIT.md pour les constats et les points restant à valider.
+
+### Ajouter des titres sans écrire de JSON
+
+Ouvrir `outils/catalogue.html` dans le navigateur depuis le dossier local (double-clic). Importer d'abord le chansons.json existant, remplir les champs et exporter. Copier le fichier exporté à la racine du dépôt puis lancer `node build-catalog.js`. L'outil ne publie rien lui-même et ne transmet aucune donnée.

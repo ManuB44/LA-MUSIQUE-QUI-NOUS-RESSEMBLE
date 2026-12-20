@@ -2,35 +2,51 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="Découvrez et écoutez les extraits de nos chansons. Chaque titre numérique à 0,99 €.">
-<title>LA MUSIQUE QUI NOUS RESSEMBLE</title>
+<meta name="description" content="Découvrez La musique qui nous ressemble : chansons originales, paroles et extraits musicaux. Le catalogue est en préparation.">
+<title>La musique qui nous ressemble – Chansons et émotions</title>
+<link rel="canonical" href="https://manub44.github.io/LA-MUSIQUE-QUI-NOUS-RESSEMBLE/">
+<meta property="og:type" content="website"><meta property="og:locale" content="fr_FR">
+<meta property="og:title" content="La musique qui nous ressemble – Chansons et émotions">
+<meta property="og:description" content="Des chansons, des paroles et des mélodies qui accompagnent les moments de la vie.">
+<meta property="og:url" content="https://manub44.github.io/LA-MUSIQUE-QUI-NOUS-RESSEMBLE/">
+<meta name="theme-color" content="#29212a">
+<link rel="icon" href="favicon.png" type="image/png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"La musique qui nous ressemble","url":"https://manub44.github.io/LA-MUSIQUE-QUI-NOUS-RESSEMBLE/","inLanguage":"fr"}</script>
 <link rel="stylesheet" href="styles.css">
 <script defer src="config.js"></script><script defer src="shop-core.js"></script><script defer src="script.js"></script>
 </head>
-<body>
+<body><a class="skip" href="#main">Aller au contenu</a>
 <header class="topbar"><div class="container header-inner">
 <a class="brand" href="./" aria-label="Accueil"><span class="brand-icon" aria-hidden="true">♫</span><span>LA MUSIQUE<br>QUI NOUS RESSEMBLE</span></a>
-<nav aria-label="Navigation principale"><a href="#catalogue">Les chansons</a><a href="#comment">Comment acheter</a></nav>
+<nav aria-label="Navigation principale"><a href="#catalogue">Les chansons</a><a href="#univers">Notre univers</a><a href="#comment">Comment acheter</a><a href="#faq">FAQ</a></nav>
 <button type="button" class="button secondary" id="open-cart">Panier <span id="cart-count" class="count">0</span></button>
 </div></header>
-<main>
+<main id="main">
 <section class="hero"><div class="container hero-grid">
-<div><h1>Des chansons qui<br> <em>nous ressemblent.</em></h1>
+<div><p class="eyebrow">MUSIQUE &amp; ÉMOTIONS</p><h1>Des chansons qui<br> <em>nous ressemblent.</em></h1>
 <p>Des mots, des mélodies et des émotions à garder près de soi. Découvrez les créations musicales et choisissez celles qui vous touchent.</p>
-<div class="hero-actions"><a class="button primary" href="#catalogue">Découvrir les chansons</a><span class="price-tag">0,99 € <small>par chanson MP3</small></span></div></div>
+<div class="hero-actions"><a class="button primary" href="#catalogue">Découvrir les chansons</a><span class="price-tag">0,99 € <small>prix prévu par MP3</small></span></div></div>
 <div class="hero-art" aria-hidden="true"><div class="record"><span>♫</span></div><div class="sleeve"><span>LA MUSIQUE<br>QUI NOUS<br>RESSEMBLE</span><div class="soundwave"></div></div></div>
 </div></section>
+<div class="status-strip" id="sales-status">Le catalogue est en préparation · Les ventes ne sont pas encore ouvertes.</div>
 <section class="container catalog" id="catalogue">
 <div class="section-head"><div><h2>Le catalogue musical</h2><p>Écoutez les extraits et retrouvez les paroles de vos chansons préférées.</p></div><span id="result-count" class="muted" aria-live="polite"></span></div>
-<div class="filters"><label for="search">Rechercher<input id="search" type="search" placeholder="Titre, genre, mots-clés"></label><label for="genre">Catégorie<select id="genre"><option value="">Toutes les catégories</option></select></label><button class="button secondary" id="reset" type="button">Réinitialiser</button></div>
-<div id="catalog-status" class="empty" role="status">Chargement du catalogue…</div>
+<div class="filters" id="filters" hidden><label for="search">Rechercher<input id="search" type="search" placeholder="Titre, genre, mots-clés"></label><label for="genre">Catégorie<select id="genre"><option value="">Toutes les catégories</option></select></label><label for="sort">Trier<select id="sort"><option value="default">Ordre du catalogue</option><option value="az">Titre A–Z</option><option value="za">Titre Z–A</option></select></label><button class="button secondary" id="reset" type="button">Réinitialiser</button></div>
+<!-- STATIC_CATALOG_START --><!-- STATIC_CATALOG_END -->
+<div id="catalog-status" class="empty" role="status">Les premières chansons seront bientôt disponibles.</div>
 <div class="tracks" id="tracks"></div>
 <noscript><p>Activez JavaScript pour consulter le catalogue et utiliser le panier.</p></noscript>
 </section>
-<section class="how" id="comment"><div class="container"><h2>De l'écoute au téléchargement</h2><div class="steps"><article><h3>Écoutez</h3><p>Découvrez un extrait avant de choisir.</p></article><article><h3>Ajoutez au panier</h3><p>Chaque chanson coûte 0,99 €. Regroupez vos titres en une commande.</p></article><article><h3>Téléchargez</h3><p>Une fois la boutique activée, Payhip assurera le paiement et la livraison du MP3 complet.</p></article></div></div></section>
-</main>
+<section class="universe" id="univers"><div class="container universe-grid"><div><p class="eyebrow">NOTRE UNIVERS</p><h2>Une chanson pour ce que l’on ressent.</h2></div><div><p>Il y a des émotions qu’on ne sait pas toujours exprimer. La musique peut leur donner une voix : un souvenir, un amour, une rencontre, un nouveau départ.</p><p>Découvrez les créations au fil de leur publication, prenez le temps d’écouter et retrouvez les paroles qui vous parlent.</p></div></div></section>
+<section class="how" id="comment"><div class="container"><h2>De l'écoute au téléchargement</h2><div class="steps"><article><h3>Écoutez</h3><p>Découvrez un extrait avant de choisir.</p></article><article><h3>Ajoutez au panier</h3><p>Chaque chanson coûte 0,99 €. Regroupez vos titres en une commande.</p></article><article><h3>Téléchargez</h3><p>Lorsque les ventes seront ouvertes, le paiement et la livraison du fichier complet se feront via Payhip.</p></article></div></div></section>
+<section id="faq" class="container faq"><h2>Questions fréquentes</h2>
+<details><summary>Quand pourrai-je acheter une chanson ?</summary><p id="faq-sales">La boutique est en préparation. Aucun paiement n’est possible pour le moment.</p></details>
+<details><summary>Quel est le format prévu ?</summary><p>Un fichier audio MP3 complet par titre, au prix prévu de 0,99 €. Le montant final sera indiqué sur Payhip avant paiement.</p></details>
+<details><summary>Peut-on écouter avant de choisir ?</summary><p>Oui, les extraits des chansons seront accessibles gratuitement lorsqu’ils seront publiés. Les paroles seront disponibles si elles sont fournies.</p></details>
+<details><summary>Comment retrouver ma commande ?</summary><p>Lorsque la boutique sera ouverte, la confirmation et les instructions de téléchargement seront fournies par Payhip.</p></details>
+</section></main>
 <footer><div class="container footer-inner"><a class="brand" href="./">♫ LA MUSIQUE QUI NOUS RESSEMBLE</a><div><a href="mentions-legales.html">Mentions légales</a><a href="cgv.html">CGV</a><a href="confidentialite.html">Confidentialité</a><a id="contact" hidden>Contact</a></div></div></footer>
-<dialog id="cart" aria-labelledby="cart-title"><div class="dialog-head"><h2 id="cart-title">Votre panier</h2><button class="close" type="button" data-close="cart" aria-label="Fermer">×</button></div><div id="cart-items"></div><div class="cart-total"><span>Total des titres</span><strong id="cart-total">0,00 €</strong></div><p class="muted" id="checkout-note"></p><button id="checkout" class="button primary full" type="button" disabled>Passer au paiement sécurisé</button><button class="button secondary full" type="button" data-close="cart">Continuer mes achats</button></dialog>
+<dialog id="cart" aria-labelledby="cart-title"><div class="dialog-head"><h2 id="cart-title">Votre panier</h2><button class="close" type="button" data-close="cart" aria-label="Fermer">×</button></div><div id="cart-items"><p class="muted">Votre panier est vide.</p></div><div class="cart-total"><span>Total des titres</span><strong id="cart-total">0,00 €</strong></div><p class="muted" id="checkout-note">Les ventes ne sont pas encore ouvertes.</p><button id="checkout" class="button primary full" type="button" disabled>Passer au paiement sécurisé</button><button class="button secondary full" type="button" data-close="cart">Continuer mes achats</button></dialog>
 <dialog id="lyrics" aria-labelledby="lyrics-title"><div class="dialog-head"><h2 id="lyrics-title">Paroles</h2><button class="close" type="button" data-close="lyrics" aria-label="Fermer">×</button></div><div id="lyrics-text" class="lyrics-text"></div></dialog>
 <p id="announcement" class="sr-only" aria-live="polite"></p>
 </body></html>
