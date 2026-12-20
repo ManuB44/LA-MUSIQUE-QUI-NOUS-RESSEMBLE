@@ -1,5 +1,6 @@
-// Renseigner une adresse professionnelle avant de mettre le formulaire en service.
-window.SITE_CONFIG = {
+window.SITE_CONFIG = Object.freeze({
+  businessName: "LA MUSIQUE QUI NOUS RESSEMBLE",
   contactEmail: "",
-  businessName: "Studio des Émotions"
-};
+  // Passer à true seulement après configuration et test Payhip, droits et documents légaux.
+  salesEnabled: false
+});

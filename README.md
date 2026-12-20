@@ -1,20 +1,75 @@
-# Studio des Émotions — site musical (prototype)
-
-Site vitrine commercial **non lancé**, créé pour préparer une activité de chansons personnalisées. La marque est un nom de travail ; les tarifs sont indicatifs.
+# LA MUSIQUE QUI NOUS RESSEMBLE
+Boutique musicale statique, en français. Prix de référence : 0,99 € par titre. Le catalogue est vide et les ventes sont désactivées par défaut. Aucun lien de paiement, fichier musical ou titre fictif n'a été ajouté.
 
 ## Fichiers
-- `index.html` : accueil, prestations, étapes et formulaire de contact.
-- `styles.css` : design adaptatif pour ordinateur et mobile.
-- `config.js` : renseigner une adresse de contact professionnelle.
-- `script.js` : fonctionnement du formulaire par `mailto:`.
-- `mentions-legales.html` : trame d'informations légales à compléter.
+- index.html : accueil et catalogue, recherche, catégories, panier et paroles.
+- styles.css : apparence responsive, inspirée de la version précédente.
+- config.js : adresse professionnelle et activation des ventes.
+- chansons.json : seul fichier à modifier pour ajouter les chansons.
+- shop-core.js : validation, recherche, prix et génération des liens Payhip.
+- script.js : affichage dynamique, écoute, panier local.
+- images/pochettes/ : images des véritables chansons.
+- extraits/ : extraits de 30 secondes maximum, déjà coupés ; jamais les fichiers complets.
+- mentions-legales.html, cgv.html, confidentialite.html : trames non finalisées.
 
-## Préparation de la mise en ligne
-1. Choisir et confirmer le nom commercial et les tarifs.
-2. Remplacer les exemples et ajouter les extraits audio dont vous possédez les droits d'exploitation commerciale.
-3. Configurer `contactEmail` dans `config.js`.
-4. Renseigner les informations légales et préparer CGV, confidentialité, droits d'usage et statut professionnel.
-5. Choisir un hébergeur **autorisant les sites commerciaux** ; GitHub peut héberger les sources du code, mais **GitHub Pages interdit l'hébergement d'un site principalement destiné au commerce en ligne** : https://docs.github.com/en/pages/getting-started-with-github-pages/github-pages-limits
-6. Si des paiements sont ajoutés ultérieurement, utiliser un prestataire de paiement sécurisé, jamais stocker de données bancaires dans GitHub ou le navigateur.
+## Ajouter une chanson
+1. Créer un produit numérique dans Payhip (https://payhip.com/), téléverser le MP3 complet et choisir EUR, 0,99 €. Vérifier la licence commerciale du titre.
+2. Préparer l'image et un véritable extrait audio de 30 secondes maximum. Le lecteur ne protège pas un fichier intégral : **ne jamais placer le MP3 complet dans le dépôt public**.
+3. Déposer les fichiers dans images/pochettes et extraits, avec des noms simples sans espaces ni accents (par ex. le même identifiant que le titre).
+4. Ouvrir chansons.json et ajouter un objet avec les champs suivants. Le modèle ci-dessous est vide, non publié, sans faux produit. Renseigner les valeurs réelles avant de passer publie à true.
 
-Aucune transaction et aucune réception de commande ne sont actives dans ce prototype. Aucun stockage de données personnelles côté site.
+```json
+[
+  {
+    "id": "",
+    "titre": "",
+    "categorie": "",
+    "description": "",
+    "pochette": "",
+    "extrait": "",
+    "paroles": "",
+    "payhipKey": "",
+    "publie": false
+  }
+]
+```
+
+- id : unique, minuscules, chiffres et tirets.
+- pochette : chemin images/pochettes/ suivi du nom réel du fichier.
+- extrait : chemin extraits/ suivi du vrai fichier audio court.
+- paroles : texte ; utiliser `\n` pour faire des retours à la ligne.
+- payhipKey : clé originale du véritable produit, visible dans l'URL Payhip après /b/ ou sur sa page d'édition ; pas l'URL entière. Respecter les majuscules/minuscules. Une clé par titre.
+- publie : true rend le titre visible ; false le masque.
+- Pour plusieurs chansons, séparer les objets entre accolades par des virgules.
+
+## Paiement
+Le panier local utilise le lien officiel Payhip pour une ou plusieurs clés produit :
+https://help.payhip.com/article/126-direct-checkout-link
+Le montant affiché sur le site est calculé en centimes. Le montant réel est celui de Payhip. Fixer chaque prix à 0,99 € en EUR sur Payhip, vérifier les taxes et frais, le panier groupé et la livraison automatique. Aucune clé secrète ni donnée bancaire ne doit figurer dans GitHub.
+Avant ouverture : compléter les pages légales, vérifier droits Suno, coordonnées et statut professionnel, tester les achats/livraisons, puis passer salesEnabled à true dans config.js. Sans clé Payhip et sans activation, aucun achat n'est possible.
+
+## Prévisualiser sur Windows
+Depuis le vrai dossier du dépôt :
+```powershell
+py -m http.server 8000
+```
+Ouvrir http://localhost:8000 (Python doit être installé). Arrêter avec Ctrl+C. Le catalogue JSON nécessite un serveur HTTP, pas un double-clic sur index.html.
+
+## Mettre à jour GitHub depuis PowerShell
+Dans le dossier local existant, vérifier le dépôt et l'état :
+```powershell
+cd "D:\YouTube\Studio-des-Emotions"
+git remote -v
+git status
+```
+L'origine doit être https://github.com/ManuB44/LA-MUSIQUE-QUI-NOUS-RESSEMBLE.git. Si des modifications locales existent, les conserver avant de continuer. Utiliser git pull --ff-only origin main AVANT de copier les nouveaux fichiers. Si cela échoue, ne pas forcer.
+Décompresser l'archive dans un dossier séparé et copier son contenu à la racine du dépôt (sans remplacer .git).
+```powershell
+git add .
+git commit -m "Transformer le site en boutique musicale"
+git push origin main
+```
+GitHub conserve le code. Pour les ventes, déployer sur un hébergement compatible avec le commerce, par exemple Cloudflare Pages, avec le dépôt GitHub connecté. GitHub Pages n'autorise pas les sites principalement conçus pour les transactions commerciales : https://docs.github.com/en/pages/getting-started-with-github-pages/github-pages-limits
+
+## Tests
+`node tests-shop.js` vérifie la logique du prix, du catalogue, de la recherche et du lien de paiement. Les données de test restent uniquement dans ce fichier et ne sont pas dans le catalogue public.

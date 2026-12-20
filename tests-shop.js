@@ -1,0 +1,16 @@
+const assert=require("node:assert/strict"), c=require("./shop-core.js");
+const raw=[{id:"test-a",titre:"Épreuve A",categorie:"Test",payhipKey:"TESTA",publie:true},{id:"test-b",titre:"Épreuve B",categorie:"Test",payhipKey:"TESTB",publie:true},{id:"draft",titre:"Brouillon",publie:false}];
+const items=c.catalog(raw);
+assert.equal(c.PRICE,99);
+assert.equal(items.length,2);
+assert.equal(c.filter(items,"epreuve a","Test").length,1);
+assert.deepEqual(c.cleanCart(["test-a","test-a","missing"],items,true),["test-a"]);
+assert.deepEqual(c.cleanCart(["test-a"],items,false),[]);
+assert.equal(c.checkoutURL(items,false),null);
+assert.equal(c.checkoutURL([],true),null);
+assert.equal(new URL(c.checkoutURL([items[0]],true)).searchParams.get("link"),"TESTA");
+assert.deepEqual(new URL(c.checkoutURL(items,true)).searchParams.getAll("cart_links[]"),["TESTA","TESTB"]);
+assert.equal(c.catalog([{id:"bad",titre:"test",publie:true,payhipKey:"https://bad",extrait:"../secret.mp3"}])[0].extrait,"");
+assert.throws(()=>c.catalog([raw[0],raw[0]]));
+assert.deepEqual(c.catalog(require("./chansons.json")),[]);
+console.log("Tous les tests du catalogue et panier sont réussis.");
