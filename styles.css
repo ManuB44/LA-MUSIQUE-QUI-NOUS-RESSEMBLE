@@ -50,3 +50,14 @@
 .hero-listening .player-head h3{margin:0 0 6px}
 @media(max-width:850px){.hero-listening{padding:28px 0 34px}.hero-listening-intro{align-items:flex-start;flex-direction:column;gap:14px;margin-bottom:20px}}
 @media(max-width:600px){.hero-listening{padding:24px 0 28px}.hero-listening-intro h1{font-size:clamp(27px,7vw,39px)}}
+
+/* Réseaux sociaux officiels EMNAL */
+.emnal-social-hero{margin-top:24px}
+.emnal-social-hero p,.emnal-social-footer p{margin:0 0 10px;font-size:14px;font-weight:650;line-height:1.5}
+.emnal-social-links,.artiste-footer .emnal-social-links{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.emnal-social-links a,.artiste-footer .emnal-social-links a{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:8px 13px;border:1px solid #cdbeb0;border-radius:7px;background:#fffdf9;color:#69452c;font:650 14px/1.35 system-ui;text-decoration:none;transition:background .15s ease}
+.emnal-social-links a:hover,.artiste-footer .emnal-social-links a:hover{background:#f0e5db;text-decoration:none}
+.emnal-social-footer{flex-basis:100%;margin:12px 0;text-align:center}
+.emnal-social-footer .emnal-social-links{justify-content:center}
+@media(max-width:600px){.emnal-social-hero .emnal-social-links{justify-content:center}}
+footer .footer-inner>.emnal-social-footer{display:block;width:100%}
