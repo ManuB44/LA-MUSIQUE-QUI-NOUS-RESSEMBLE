@@ -33,5 +33,5 @@ write("index.html",index);
 for(const f of ["mentions-legales.html","cgv.html","confidentialite.html"])write(f,read(f).replace(/(<link rel="canonical" href=")[^"]+/,"$1"+esc(new URL(f,base).href)));
 write("404.html",read("404.html").replace(/href="[^"]*styles\.css"/,'href="'+esc(new URL("styles.css",base).pathname)+'"').replace(/(<a class="button primary" href=")[^"]+/,"$1"+esc(base.pathname)));
 write("robots.txt","User-agent: *\nAllow: /\nSitemap: "+new URL("sitemap.xml",base).href+"\n");
-write("sitemap.xml",'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+[base.href,...items.map(s=>new URL(s.page,base).href)].map(u=>"  <url><loc>"+esc(u)+"</loc></url>").join("\n")+"\n</urlset>\n");
+write("sitemap.xml",'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+[base.href,...(fs.existsSync(path.join(root,"artiste.html"))?[new URL("artiste.html",base).href]:[]),...items.map(s=>new URL(s.page,base).href)].map(u=>"  <url><loc>"+esc(u)+"</loc></url>").join("\n")+"\n</urlset>\n");
 console.log(items.length+" fiche(s) et sitemap générés.");

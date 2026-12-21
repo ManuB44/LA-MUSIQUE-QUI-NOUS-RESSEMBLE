@@ -1,0 +1,314 @@
+﻿.page-artiste {
+    --artiste-brun: #956748;
+    --artiste-fonce: #29231f;
+    --artiste-clair: #faf6f1;
+    --artiste-bordure: #e4d8cc;
+    margin: 0;
+    background: white;
+    color: var(--artiste-fonce);
+    line-height: 1.8;
+}
+
+.page-artiste * {
+    box-sizing: border-box;
+}
+
+.artiste-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 25px;
+    padding: 25px 6%;
+    border-bottom: 1px solid var(--artiste-bordure);
+}
+
+.artiste-logo {
+    color: var(--artiste-fonce);
+    font-weight: bold;
+    font-size: 19px;
+    line-height: 1.3;
+    text-decoration: none;
+}
+
+.artiste-nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 25px;
+}
+
+.artiste-nav a {
+    color: var(--artiste-fonce);
+    text-decoration: none;
+}
+
+.artiste-nav a:hover,
+.artiste-nav a[aria-current="page"] {
+    color: var(--artiste-brun);
+}
+
+.artiste-hero {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 60px;
+    max-width: 1300px;
+    margin: auto;
+    padding: 80px 6%;
+}
+
+.artiste-hero h1 {
+    font-size: clamp(55px, 8vw, 100px);
+    line-height: 1.1;
+    margin: 15px 0;
+}
+
+.artiste-hero h2 {
+    font-size: clamp(24px, 3vw, 36px);
+    line-height: 1.3;
+    color: var(--artiste-brun);
+}
+
+.artiste-hero p {
+    font-size: 20px;
+    margin-bottom: 30px;
+}
+
+.artiste-surtitre {
+    display: block;
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 4px;
+    color: var(--artiste-brun);
+}
+
+.artiste-portrait img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+    border-radius: 20px;
+    box-shadow: 0 15px 40px rgba(0,0,0,0.12);
+}
+
+.artiste-bouton {
+    display: inline-block;
+    background: var(--artiste-brun);
+    color: white;
+    padding: 14px 28px;
+    border-radius: 6px;
+    text-decoration: none;
+    font-weight: bold;
+    transition: background 0.2s ease;
+}
+
+.artiste-bouton:hover {
+    background: #704a32;
+    color: white;
+}
+
+.artiste-section {
+    padding: 70px max(6%, calc((100% - 1150px) / 2));
+}
+
+.artiste-section h2 {
+    font-size: clamp(28px, 4vw, 40px);
+    line-height: 1.3;
+    margin: 15px 0 30px;
+}
+
+.artiste-section p {
+    font-size: 17px;
+}
+
+.artiste-fond {
+    background: var(--artiste-clair);
+}
+
+.artiste-grille {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 25px;
+    margin-top: 35px;
+}
+
+.artiste-carte {
+    background: white;
+    border: 1px solid var(--artiste-bordure);
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.03);
+}
+
+.artiste-carte h3 {
+    font-size: 21px;
+    line-height: 1.4;
+}
+
+.artiste-carte p {
+    color: #665c55;
+    font-size: 15px;
+}
+
+.artiste-icone {
+    font-size: 35px;
+    color: var(--artiste-brun);
+}
+
+.artiste-centre {
+    text-align: center;
+    margin-top: 40px;
+}
+
+.artiste-citation {
+    background: #30251f;
+    color: white;
+    text-align: center;
+    padding: 80px 6%;
+}
+
+.artiste-citation blockquote {
+    margin: 0;
+    font-family: Georgia, serif;
+    font-size: clamp(25px, 4vw, 42px);
+    font-style: italic;
+    line-height: 1.6;
+}
+
+.artiste-citation p {
+    margin-top: 25px;
+    letter-spacing: 5px;
+    color: #e5bd9d;
+}
+
+.artiste-footer {
+    text-align: center;
+    padding: 40px 6%;
+    background: var(--artiste-clair);
+    border-top: 1px solid var(--artiste-bordure);
+}
+
+.artiste-footer nav {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 20px;
+}
+
+.artiste-footer a {
+    color: var(--artiste-brun);
+    text-decoration: none;
+}
+
+.artiste-footer p {
+    font-size: 13px;
+    margin-top: 30px;
+}
+
+@media (max-width: 900px) {
+    .artiste-hero {
+        gap: 30px;
+        padding: 50px 6%;
+    }
+
+    .artiste-grille {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 600px) {
+    .artiste-header {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .artiste-nav {
+        justify-content: center;
+        gap: 15px;
+        font-size: 14px;
+    }
+
+    .artiste-hero {
+        grid-template-columns: 1fr;
+        text-align: center;
+        padding: 40px 6%;
+    }
+
+    .artiste-portrait {
+        grid-row: 1;
+    }
+
+    .artiste-grille {
+        grid-template-columns: 1fr;
+    }
+
+    .artiste-section {
+        padding: 45px 6%;
+    }
+
+    .artiste-carte {
+        padding: 22px;
+    }
+
+    .artiste-citation {
+        padding: 50px 6%;
+    }
+}
+
+/* SECTION CHANSONS EMNAL */
+
+.artiste-chanson {
+    padding: 0;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+}
+
+.artiste-chanson > img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+}
+
+.artiste-chanson-contenu {
+    padding: 22px;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+.artiste-chanson h3 {
+    margin: 10px 0 20px;
+}
+
+.artiste-chanson audio {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    margin: 10px 0;
+}
+
+.artiste-chanson .artiste-categorie {
+    color: #956748;
+    font-size: 13px;
+    font-weight: bold;
+    margin: 0;
+}
+
+.artiste-chanson .artiste-bouton {
+    display: block;
+    text-align: center;
+    margin-top: auto;
+}
+
+.artiste-chanson {
+    transition: transform 0.2s ease,
+                box-shadow 0.2s ease;
+}
+
+.artiste-chanson:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 25px rgba(0,0,0,0.10);
+}
+
